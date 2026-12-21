@@ -1,15 +1,12 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-
 generatorOptions:
   disableNameSuffixHash: true
-
 configMapGenerator:
   - name: internal-ca-cert
     namespace: kube-system
     files:
       - ca1.liv.io.crt
-
 helmCharts:
   - name: traefik
     repo: https://traefik.github.io/charts
@@ -19,7 +16,6 @@ helmCharts:
     valuesInline:
       updateStrategy:
         type: Recreate
-
       deployment:
         kind: Deployment
         replicas: 1
@@ -34,14 +30,12 @@ helmCharts:
             volumeMounts:
               - name: data
                 mountPath: /data
-
       providers:
         kubernetesIngress:
           publishedService:
             enabled: false
         kubernetesCRD:
           enabled: true
-
       ports:
         web:
           hostPort: 80
@@ -53,17 +47,14 @@ helmCharts:
                 permanent: true
         websecure:
           hostPort: 443
-
       persistence:
         enabled: true
         storageClass: local-path
         size: 128Mi
-
       volumes:
         - name: internal-ca-cert
           mountPath: /etc/traefik/ca
           type: configMap
-
       certificatesResolvers:
         myresolver:
           acme:
@@ -72,7 +63,6 @@ helmCharts:
             storage: /data/acme.json
             httpChallenge:
               entryPoint: web
-
       env:
         - name: LEGO_CA_CERTIFICATES
           value: /etc/traefik/ca/ca1.liv.io.crt
