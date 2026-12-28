@@ -12,7 +12,7 @@ clone:
       custom_ssl_path: /etc/ssl/certs/custom/ca1.liv.io.crt
 steps:
   - name: lint
-    image: code.liv.io/liv/k8s-ops:1.37.2-1
+    image: code.liv.io/liv/k8s-ops:1.38.0-1
     environment:
       KUBECONFIG_DATA:
         from_secret: lnd-deployer
@@ -36,7 +36,7 @@ steps:
       - kubectl apply -k ./apps/lnd/ --dry-run=client
       - kubectl apply -k ./apps/lnd/ --dry-run=server
   - name: deploy
-    image: code.liv.io/liv/k8s-ops:1.37.2-1
+    image: code.liv.io/liv/k8s-ops:1.38.0-1
     environment:
       KUBECONFIG_DATA:
         from_secret: lnd-deployer
