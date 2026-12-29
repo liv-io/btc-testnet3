@@ -7,7 +7,7 @@ nameSuffix: -latest
 images:
   - name: bitcoin-core
     newName: code.liv.io/liv/bitcoin-core
-    newTag: 32.1-1
+    newTag: 32.2-1
 patches:
   - patch: |-
       apiVersion: v1
